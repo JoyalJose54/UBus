@@ -1,87 +1,84 @@
-# 🚌 UBus – Your route Your Time
+# 🚌 UBus – Your Route, Your Time
 
-UBus is a smart, real-time ticket booking and tracking system for **short-distance government buses**. Inspired by the simplicity of apps like *Where is My Train*, UBus brings seamless digital ticketing and live GPS tracking to local bus commuters.
+![Project Status](https://img.shields.io/badge/status-active-brightgreen)
+![License](https://img.shields.io/badge/license-ISC-blue)
+
+**UBus** is a smart, real-time ticket booking and tracking system designed for **short-distance government buses**. Inspired by the simplicity of popular transit apps, UBus bridges the gap between public transport and modern technology, offering seamless digital ticketing and live GPS tracking for daily commuters.
+
+---
 
 ## 🚀 Project Overview
 
-UBus aims to bridge the gap between public transport accessibility and technology by allowing users to:
-- Book general tickets online for short-distance buses.
-- Track live bus locations using GPS.
-- View accurate Estimated Time of Arrival (ETA) for each stop.
-- Travel without paper tickets – just show the digital pass.
+In many regions, public transportation suffers from a lack of real-time information and convenient ticketing options. **UBus** solves this by providing a unified platform where users can:
+- **Book digital tickets** instantly using their smartphones.
+- **Track buses in real-time** with accurate GPS location.
+- **View ETAs** for upcoming stops.
+- **Go paperless** with secure digital passes.
 
-## 📌 Problem Statement
+## ✨ Key Features
 
-Current public transportation systems often lack a centralized platform for ticket booking or real-time location tracking, especially in rural and semi-urban areas. Commuters face difficulties such as:
-- No way to know when the bus will arrive.
-- Long queues and cash-only ticketing.
-- Inconsistent bus schedules.
+- **📍 Live GPS Tracking**: Know exactly where your bus is and when it will arrive.
+- **🎫 Digital Ticketing**: Book general tickets online and travel paper-free.
+- **🔍 Smart Route Search**: Easily find buses operating on your specific route.
+- **💳 Secure Payments**: Integrated digital payment options (UPI, Cards, Wallets).
+- **📱 Responsive Web App**: Accessible on any device with a browser.
 
-## ✅ Our Solution
+## 🛠️ Technology Stack
 
-UBus solves this by creating a web-based platform where users can:
-- Search for buses operating on specific routes.
-- Book a general (non-reserved) ticket using their mobile.
-- Get live updates on bus position using GPS.
-- Pay securely through integrated digital payments.
+| Component | Technology |
+|-----------|------------|
+| **Frontend** | HTML5, CSS3, JavaScript |
+| **Backend** | Firebase Cloud Functions, Node.js |
+| **Database** | Firebase Firestore (NoSQL, Real-time) |
+| **Authentication** | Firebase Auth (Phone/OTP) |
+| **Hosting** | Firebase Hosting |
+| **Maps API** | Google Maps Platform |
 
 ## 🧩 Modules
 
 ### 1. User Interface (Web App)
-- Sign up/login using OTP via Firebase Authentication.
-- Search for routes and buses.
-- Book tickets and get digital passes.
-- Live bus tracking on map (Google Maps API).
-- View past ticket history.
+The primary interface for commuters to search routes, book tickets, and track buses on a map.
 
 ### 2. GPS Data Uploader
-- Uses an external device (or app fallback) installed in buses.
-- Sends real-time coordinates to Firestore.
-- Admins can monitor active buses and routes.
+A module designed for the bus driver or an onboard device to broadcast real-time coordinates to the server.
 
-### 3. Admin Interface
-- Dashboard for depot-level monitoring.
-- View bus activity, route status, and fare collection.
-- Basic controls for route and schedule updates.
+### 3. Admin Dashboard
+A control panel for depot managers to monitor active buses, view ticket sales, and manage routes/schedules.
 
-### 4. Payment Integration
-- UPI/card/wallet-based ticket payments.
-- Built using Razorpay (or other gateways).
-- Auto-confirm ticket upon successful payment.
+## 📦 Getting Started
 
-## ⚙️ Technologies Used
+### Prerequisites
+- [Node.js](https://nodejs.org/) installed on your machine.
+- [Firebase CLI](https://firebase.google.com/docs/cli) installed globally (`npm install -g firebase-tools`).
 
-| Layer         | Tools / Technologies                       |
-|--------------|---------------------------------------------|
-| Frontend     | HTML, CSS, JavaScript, Firebase Hosting     |
-| Backend      | Firebase Cloud Functions, Firestore         |
-| Auth         | Firebase Authentication (Phone OTP)         |
-| Database     | Firebase Firestore (NoSQL, real-time)       |
-| Maps/GPS     | Google Maps API, GPS Device Integration     |
-| Payments     | Razorpay / PhonePe API (for ticketing)      |
-| Admin Tools  | Firebase Admin SDK                          |
+### Installation
 
-## 📍 Live Tracking with GPS
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/JoyalJose54/UBus.git
+    cd UBus
+    ```
 
-UBus uses external GPS modules (or optionally the emergency GPS panic button in buses) to broadcast real-time locations to the server. This ensures accurate ETA predictions and reduces wait times at bus stops.
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
 
-## 🔐 Authentication & Security
-
-- Firebase Authentication secures access.
-- Admin routes protected by role-based access.
-- Firestore security rules prevent unauthorized access.
-
-## 📅 Future Enhancements
-
-- Offline booking integration for rural areas.
-- AI-based crowd prediction.
-- Multi-language interface.
-- Native app (Android/iOS).
+3.  **Run Locally**
+    Since this project uses Firebase Hosting, you can serve it locally:
+    ```bash
+    firebase emulators:start
+    # OR for static files
+    # Open public/index.html in your browser (some features may need a server)
+    ```
 
 ## 🤝 Team
 
-Developed as part of a 2-week internship CREUD project by a team of 4.
+Developed as part of a 2-week **CREUD** internship project.
+
+- **Team Members**: 4
+- **Focus**: Web Development & Real-time Systems
 
 ---
 
-# UBus
+*Made with ❤️ for better public transport.*
