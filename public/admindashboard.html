@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .button-panel {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .form-section {
+      display: none;
+      border-top: 1px solid #ddd;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    input, textarea {
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .success {
+      margin-top: 1rem;
+      background-color: #e6ffed;
+      color: #155724;
+      padding: 1rem;
+      border-left: 5px solid #28a745;
+      border-radius: 6px;
+    }
+
+    .feedback-box {
+      border: 1px solid #ccc;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background-color: #f9f9f9;
+    }
+
+    .feedback-box p {
+      margin: 6px 0;
+    }
+
+    .feedback-box small {
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>KSRTC Admin Dashboard</h1>
+
+    <div class="button-panel">
+      <button onclick="showSection('addBusForm')">Add Buses</button>
+      <button onclick="showFeedbacks()">Feedbacks</button>
+      <button onclick="goBack()">← Go Back</button>
+    </div>
+
+    <div id="addBusForm" class="form-section">
+      <h2>Add New Bus</h2>
+      <input id="busId" placeholder="Bus ID">
+      <input id="source" placeholder="Source">
+      <input id="destination" placeholder="Destination">
+      <input id="departure" placeholder="Departure Time">
+      <input id="arrival" placeholder="Arrival Time">
+      <input id="duration" placeholder="Duration (e.g., 2:00)">
+      <input id="boardingPoint" placeholder="Boarding Point">
+      <input id="droppingPoint" placeholder="Dropping Point">
+      <input id="busType" placeholder="Bus Type (e.g., Fast, Ordinary)">
+      <textarea id="route" placeholder="Route (comma-separated)"></textarea>
+      <button onclick="submitBus()">Submit</button>
+
+      <div id="successMessage" class="success" style="display: none;">
+        ✅ Bus added successfully!
+        <button onclick="resetForm()">Add Another</button>
+      </div>
+    </div>
+
+    <div id="feedbacksSection" class="form-section">
+      <h2>User Feedbacks</h2>
+      <div id="feedbackList">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "adminlogin.html";
+    }
+
+    function showSection(id) {
+      document.getElementById("addBusForm").style.display = "block";
+      document.getElementById("feedbacksSection").style.display = "none";
+    }
+
+    function showFeedbacks() {
+      document.getElementById("addBusForm").style.display = "none";
+      const section = document.getElementById("feedbacksSection");
+      const list = document.getElementById("feedbackList");
+      section.style.display = "block";
+      list.innerHTML = "Loading...";
+
+      fetch("/feedbacks")
+        .then(res => res.json())
+        .then(feedbacks => {
+          if (!feedbacks.length) {
+            list.innerHTML = "<p>No feedbacks submitted yet.</p>";
+            return;
+          }
+          list.innerHTML = feedbacks.map(f => `
+            <div class="feedback-box">
+              <p><strong>Name:</strong> ${f.name}</p>
+              <p><strong>Rating:</strong> ${f.rating} ★</p>
+              <p><strong>Feedback:</strong> ${f.feedback}</p>
+              <small>${new Date(f.timestamp).toLocaleString()}</small>
+            </div>
+          `).join('');
+        })
+        .catch(err => {
+          list.innerHTML = "<p>Error loading feedbacks.</p>";
+          console.error(err);
+        });
+    }
+
+    function submitBus() {
+      const newBus = {
+        bus_id: document.getElementById("busId").value,
+        source: document.getElementById("source").value,
+        destination: document.getElementById("destination").value,
+        departure_time: document.getElementById("departure").value,
+        arrival_time: document.getElementById("arrival").value,
+        duration: document.getElementById("duration").value,
+        bus_type: document.getElementById("busType").value,
+        boarding_point: document.getElementById("boardingPoint").value,
+        dropping_point: document.getElementById("droppingPoint").value,
+        route: document.getElementById("route").value.split(',').map(stop => stop.trim())
+      };
+
+      fetch('/add-bus', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newBus)
+      })
+      .then(res => res.json())
+      .then(() => {
+        document.getElementById("successMessage").style.display = "block";
+        document.querySelectorAll("#addBusForm input, #addBusForm textarea").forEach(el => el.disabled = true);
+      })
+      .catch(err => {
+        alert("Error adding bus: " + err.message);
+        console.error(err);
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll("#addBusForm input, #addBusForm textarea").forEach(el => {
+        el.disabled = false;
+        el.value = '';
+      });
+      document.getElementById("successMessage").style.display = "none";
+    }
+  </script>
+</body>
+</html>

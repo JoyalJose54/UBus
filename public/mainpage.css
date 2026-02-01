@@ -1,0 +1,99 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #0a4e8a, #5aa9e6);
+  position: relative;
+}
+
+/* Container */
+.container {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.header img {
+  width: 60px;
+  animation: float 3s ease-in-out infinite;
+}
+.header h1 {
+  font-size: 3rem;
+  letter-spacing: 2px;
+}
+
+/* Tagline */
+.tagline {
+  font-size: 1.2rem;
+  color: #e0f3ff;
+  margin-bottom: 40px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.navbar a {
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Account icon */
+.accicon {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 35px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.accicon:hover {
+  transform: scale(1.1);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  .navbar a {
+    padding: 10px 16px;
+    font-size: 1rem;
+  }
+}
